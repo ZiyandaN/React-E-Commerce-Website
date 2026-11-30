@@ -9,7 +9,7 @@ function App() {
       <Sidebar />
       <div className="flex-1 p-4">
         <Navbar />
-        {/* add navbar function  */}
+        
       </div>
     </div>
   )
