@@ -6,6 +6,7 @@ import ProductList from './components/ProductList'
 import CartSummary from './components/CartSummary'
 import Cart from './components/Cart'
 import ProductDetail from './components/ProductDetail'
+import AddAddress from './pages/AddAddress'
 
 function App() {
   const [search, setSearch] = useState('')
@@ -36,6 +37,7 @@ function App() {
           
           <Route path="/cart" element={<Cart />} />
           <Route path="/product/:id" element={<ProductDetail />} />
+          <Route path="/add-address" element={<AddAddress />} />
         </Routes>
       </div>
     </div>
