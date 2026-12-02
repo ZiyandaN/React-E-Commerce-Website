@@ -5,13 +5,13 @@ function AddAddress() {
     const navigate = useNavigate()
 
     function handleSave(address) {
-        console.log('Saved address:', address)
-        navigate('/')
+        localStorage.setItem('checkoutAddress', JSON.stringify(address))
+        navigate('/checkout')
     }
 
     return (
-        <div className="flex min-h-screen items-center justify-center bg-page p-6">
-            <AddressForm onSave={handleSave} onClose={() => navigate(-1)} /> 
+        <div className="flex min-h-[80vh] items-center justify-center p-6">
+            <AddressForm onSave={handleSave} onClose={() => navigate('/checkout')} /> 
         </div>
     )
 }

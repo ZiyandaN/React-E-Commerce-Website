@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import Lock from '../assets/icons/Lock'
 
 function AddressForm({ onSave, onClose }) {
     const [name, setName] = useState('')
@@ -20,71 +21,80 @@ function AddressForm({ onSave, onClose }) {
         onSave({ name, street, city, state, country, isDefault })
     }
     
+    const inputBox =
+    'mb-4 w-full rounded-lg bg-white px-3 py-2.5 text-sm text-gray-700 shadow-[0_2px_8px_0_rgba(26,31,22,0.15)] outline-none placeholder:text-gray-400'
+
     return (
         <form
             onSubmit={handleSubmit}
-            className="w-80 rounded-lg bg-white p-6 shadow-[0_4px_16px_0_rgba(26,31,22,0.15)]"
+            className="w-[420px] max-w-full rounded-lg bg-white px-6 py-6"
         >
-            <p className="text-[10px] text-gray-500">Shipping Name</p>
+            <p className="mb-1 text-[10px] text-gray-500">Shipping Name</p>
             <input
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="John Maker"
-            className="mb-3 w-full rounded-lg p-2 text-xs shadow-[0_2px_6px_0_rgba(26,31,22,0.15)] outline-none"
+            className={inputBox}
             />
 
-            <p className="text-[10px] text-gray-500">Street Name</p>
+            <p className="mb-1 text-[10px] text-gray-500">Street Name</p>
             <input
             value={street}
             onChange={(e) => setStreet(e.target.value)}
             placeholder="123 Plae Grond Stret"
-            className="mb-3 w-full rounded-lg p-2 text-xs shadow-[0_2px_6px_0_rgba(26,31,22,0.15)] outline-none"
+            className={inputBox}
             />
 
-            <p className="text-[10px] text-gray-500">City</p>
+            <p className="mb-1 text-[10px] text-gray-500">City</p>
             <input
             value={city}
             onChange={(e) => setCity(e.target.value)}
             placeholder="Vermont"
-            className="mb-3 w-full rounded-lg p-2 text-xs shadow-[0_2px_6px_0_rgba(26,31,22,0.15)] outline-none"
+            className={inputBox}
             />
 
-            <p className="text-[10px] text-gray-500">State / Province</p>
+            <p className="mb-1 text-[10px] text-gray-500">State / Province</p>
             <input
             value={state}
             onChange={(e) => setState(e.target.value)}
             placeholder="California"
-            className="mb-3 w-full rounded-lg p-2 text-xs shadow-[0_2px_6px_0_rgba(26,31,22,0.15)] outline-none"
+            className={inputBox}
             />
 
-            <p className="text-[10px] text-gray-500">Country</p>
+            <p className="mb-1 text-[10px] text-gray-500">Country</p>
             <input
             value={country}
             onChange={(e) => setCountry(e.target.value)}
             placeholder="United States of America"
-            className="mb-3 w-full rounded-lg p-2 text-xs shadow-[0_2px_6px_0_rgba(26,31,22,0.15)] outline-none"
+            className={inputBox}
             />
 
-            <label className="mb-4 flex gap-2 text-[10px]">
+            <label className="mb-6 flex items-center gap-2 text-sm">
                 <input
                 type="checkbox"
                 checked={isDefault}
                 onChange={(e) => setIsDefault(e.target.checked)}
+                style={{ accentColor: '#0f8f6B'}}
                 />
                 Save this as your default address
             </label>
 
-            {error && <p className="mb-2 text-[10px] text-danger">{error}</p>}
+            {error && <p className="mb-2 text-xs text-danger">{error}</p>}
 
-            <button type="submit" className="w-full rounded-lg bg-dark p-2 text-xs text-white">
+            <button type="submit" className="w-full rounded-lg bg-dark py-2.5 text-sm text-white">
                 Add Address
             </button>
 
-            <div className="mt-3 flex justify-between  text-[10px]">
-                <button type="button" onClick={onClose} className="text-gray-500">
+            <div className="mt-5 flex items-center justify-between text-[11px]">
+                <button type="button" onClick={onClose}>
                     Back
                 </button>
-                <span className="text-brand">Secure Connection</span>
+                <span className="flex items-center gap-1" style={{ color : '#02D693' }}>
+                    <span className="flex [&>svg]:h-3.5 [&>svg]:w-3.5 [&_path:fill-current">
+                    <Lock />
+                    </span>
+                    Secure Connection
+               </span>
             </div>
         </form>
     )

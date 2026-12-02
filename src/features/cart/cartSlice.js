@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit'
 
-const cartSlice = createSlice({
+const ice = createSlice({
   name: 'cart',
   initialState: { items: [] },   
   reducers: {
@@ -36,8 +36,8 @@ const cartSlice = createSlice({
   },
 })
 
-export const { addItem, removeItem, increaseQty, decreaseQty, clearCart } = cartSlice.actions
-export default cartSlice.reducer
+export const { addItem, removeItem, increaseQty, decreaseQty, clearCart } = ice.actions
+export default ice.reducer
 
 // SELECTORS: small functions that read or calculate from the cart.
 export const selectCartItems = (state) => state.cart.items
