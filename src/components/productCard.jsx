@@ -17,7 +17,7 @@ function ProductCard({ product }) {
           className="h-32 w-full object-contain"
         />
         <p className="mt-2 text-xs font-semibold">{product.name}</p>
-        <p className="text-[10px] text-gray-500">{product.subtitle}</p>
+        <p className="text-sm text-gray-500">{product.subtitle}</p>
       </Link>
 
       <div className="mt-2 flex items-center justify-between">

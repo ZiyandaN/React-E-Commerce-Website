@@ -6,14 +6,17 @@ import ProductList from './components/ProductList'
 import CartSummary from './components/CartSummary'
 import Cart from './components/Cart'
 import ProductDetail from './components/ProductDetail'
+import AddAddress from './pages/AddAddress'
+import AddPayment from './pages/AddPayment'
+import Checkout from './pages/Checkout'
+import OrderSuccess from './pages/OrderSuccess'
 
 function App() {
   const [search, setSearch] = useState('')
 
   return (
     <div className="flex min-h-screen bg-page">
-   
-      <Sidebar />
+    <Sidebar />
 
       <div className="flex-1 p-4">
         <Routes>
@@ -36,6 +39,10 @@ function App() {
           
           <Route path="/cart" element={<Cart />} />
           <Route path="/product/:id" element={<ProductDetail />} />
+          <Route path="/add-address" element={<AddAddress />} />
+          <Route path="/add-payment" element={<AddPayment />} />
+          <Route path="/checkout" element={<Checkout />} />
+          <Route path="/order-success" element={<OrderSuccess />} />
         </Routes>
       </div>
     </div>
