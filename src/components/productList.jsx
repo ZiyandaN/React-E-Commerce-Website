@@ -1,7 +1,7 @@
 import React from 'react'
 
 import { products } from '../data/products'
-import ProductCard from './ProductCard'
+import ProductCard from "./productCard";
 
 function ProductList({ search = '' }) {
 
