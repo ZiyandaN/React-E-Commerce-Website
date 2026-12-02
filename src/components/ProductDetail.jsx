@@ -5,11 +5,11 @@ import { addItem } from '../features/cart/cartSlice'
 
 function ProductDetail() {
   const dispatch = useDispatch()
-  const { id } = useParams()       
+  const { id } = useParams()
   const location = useLocation()
 
- 
-   const product =
+  
+  const product =
     products.find((p) => p.id === id) ?? location.state?.product
 
   
@@ -48,7 +48,9 @@ function ProductDetail() {
       </div>
 
       <h2 className="mt-6 text-sm font-semibold">Description</h2>
-      <p className="mt-2 text-xs text-gray-600">{product.description}</p>
+      <p className="mt-2 whitespace-pre-line text-xs text-gray-600">
+        {product.description}
+      </p>
     </div>
   )
 }
