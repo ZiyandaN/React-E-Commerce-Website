@@ -59,7 +59,7 @@ function PaymentForm({ onSave, onClose }) {
 
     return (
        <div className="w-[420px] max-w-full space-y-4">
-        <div className="rounded-2xl bg-white px-5 py-4 shadow-soft sm:px-6">
+    <div className="surface px-7 py-6">
             <h2 className={`mb-2 ${heading}`}>SELECT A CARD</h2>
             {savedCards.map((card) => (
                 <button 
@@ -74,7 +74,8 @@ function PaymentForm({ onSave, onClose }) {
                     {card.label}
                 </button>
             ))}
-       </div>
+            </div>
+
 
         <form onSubmit={handleSubmit} className="rounded-2xl bg-white px-5 py-6 shadow-soft sm:px-6" >
             <h2 className={`mb-5 ${heading}`}>ADD A NEW CARD</h2>
