@@ -38,7 +38,6 @@ function PaymentForm({ onSave, onClose }) {
             setError('Card number must be 16 digits')
             return
         }
-        // accepts 12/28, 12/2028 and 12 / 2028
         if (!/^(0[1-9]|1[0-2]) ?\/ ?(\d{2}|\d{4})$/.test(expiry)) {
             setError('Expiry date must look like MM/YY')
             return
@@ -53,79 +52,82 @@ function PaymentForm({ onSave, onClose }) {
     }
 
     const inputBox = 
-    'w-full rounded-lg bg-white py-2.5 text-sm text-gray-700 shadow-[0_2px_8px_0_rgba(26,31,22,0.15)] outline-none placeholder:text-gray-400'
-    const label = 'mb-1 block text-[10px] text-gray-500'
+    'w-full rounded-xl bg-white py-3 text-base text-gray-700 shadow-input ring-1 ring-black/5 outline-none placeholder:text-gray-400 focus:ring-2 focus:ring-brand/50 sm:py-2.5 sm:text-sm'
+    const label = 'mb-1.5 block text-xs text-gray-500'
+    const heading = 'text-lg tracking-[0.2em] sm:text-[22px] sm:tracking-[0.3em]'
     const inputIcon = `${icon} pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400`
 
     return (
        <div className="w-[420px] max-w-full space-y-4">
-        <div className="rounded-lg bg-white px-5 py-4">
-            <h2 className="mb-3 text-xl tracking-[0.3em]">SELECT A CARD</h2>
+        <div className="rounded-2xl bg-white px-5 py-4 shadow-soft sm:px-6">
+            <h2 className={`mb-2 ${heading}`}>SELECT A CARD</h2>
             {savedCards.map((card) => (
                 <button 
-            key={card.id}
-            type="button"
-            onClick={() => onSave({ name: card.label, last4: card.last4 })}
-            className="flex w-full items-center gap-3 py-2 text-left text-sm text-gray-500"
-        >
-            <span className={`${icon} text-gray-500`}>
-            <CreditCard />
-            </span>
-            {card.label}
-        </button>
+                    key={card.id}
+                    type="button"
+                    onClick={() => onSave({ name: card.label, last4: card.last4 })}
+                    className="-mx-2 flex w-[calc(100%+1rem)] items-center gap-3 rounded-lg px-2 py-3 text-left text-sm text-gray-600 transition-colors hover:bg-black/5"
+                >
+                    <span className={`${icon} text-gray-500`}>
+                        <CreditCard />
+                    </span>
+                    {card.label}
+                </button>
             ))}
        </div>
 
-        <form onSubmit={handleSubmit} className="rounded-lg bg-white px-6 py-6" >
-            <h2 className="mb-5 text-[22px] tracking-[0.3em]">ADD A NEW CARD</h2>
+        <form onSubmit={handleSubmit} className="rounded-2xl bg-white px-5 py-6 shadow-soft sm:px-6" >
+            <h2 className={`mb-5 ${heading}`}>ADD A NEW CARD</h2>
 
-                <label className={label}>Cardholder Name</label>
-                <input
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="John Maker"
-                    autoComplete="off"
-                    className={`${inputBox} mb-4 px-3`}
-                />
+            <label className={label}>Cardholder Name</label>
+            <input
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="John Maker"
+                autoComplete="off"
+                className={`${inputBox} mb-4 px-3`}
+            />
             
             <label className={label}>Card Number</label>
             <div className="relative mb-4">
                 <span className={inputIcon}>
-                <CreditCard />
+                    <CreditCard />
                 </span>
-            <input
-                value={number}
-                onChange={(e) => setNumber(e.target.value)}
-                placeholder="5126-5987-2214-7621"
-                autoComplete="off"
-                className={`${inputBox} pl-9 pr-3`}
-            />
+                <input
+                    value={number}
+                    onChange={(e) => setNumber(e.target.value)}
+                    placeholder="5126-5987-2214-7621"
+                    autoComplete="off"
+                    inputMode="numeric"
+                    className={`${inputBox} pl-9 pr-3`}
+                />
             </div>
 
-            <div className="mb-4 flex gap-4">
-                <div className="w-36">
+            <div className="mb-4 grid grid-cols-2 gap-4">
+                <div>
                     <label className={label}>Expiry Date</label>
                     <div className="relative">
                         <span className={inputIcon}>
-                        <Calendar />
+                            <Calendar />
                         </span>
                         <input
-                        value={expiry}
-                        onChange={(e) => setExpiry(e.target.value)}
-                        placeholder="MM/YYYY"
-                        autoComplete="off"
-                        className={`${inputBox} pl-9 pr-3`}
-                    />
+                            value={expiry}
+                            onChange={(e) => setExpiry(e.target.value)}
+                            placeholder="MM/YYYY"
+                            autoComplete="off"
+                            className={`${inputBox} pl-9 pr-3`}
+                        />
                     </div>
-                    </div>
+                </div>
                     
-             <div className="w-28">
+                <div>
                     <label className={label}>CVC</label>
                     <input
                         value={cvc}
                         onChange={(e) => setCvc(e.target.value)}
                         placeholder="123"
                         autoComplete="off"
+                        inputMode="numeric"
                         className={`${inputBox} px-3`}
                     />
                 </div>
@@ -133,36 +135,36 @@ function PaymentForm({ onSave, onClose }) {
 
             <label className="mb-6 flex items-center gap-2 text-sm">
                 <input 
-                type="checkbox"
-                checked={isDefault}
-                onChange={(e) => setIsDefault(e.target.checked)}
-                style={{ accentColor: '#0F8F6B' }}
+                    type="checkbox"
+                    checked={isDefault}
+                    onChange={(e) => setIsDefault(e.target.checked)}
+                    className="h-4 w-4 accent-[#0F8F6B]"
                 />
                 Save this as your default payment method
             </label>
 
-            {error && <p className="mb-2 text-[10px] text-danger">{error}</p>}
+            {error && <p className="mb-3 text-xs text-danger">{error}</p>}
 
             <button 
-            type="submit"
-             className="flex w-full items-center justify-center gap-2 rounded-lg bg-dark py-2.5 text-sm text-white"
-             >
+                type="submit"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-dark py-3 text-sm text-white transition-opacity hover:opacity-90 sm:py-2.5"
+            >
                 <span className={`${icon} text-white`}>
-                <CreditCard />
+                    <CreditCard />
                 </span>
                 Add Payment Method
             </button>
 
-            <div className="mt-5 flex items-center justify-between text-[11px]">
-                <button type="button" onClick={onClose}>
+            <div className="mt-5 flex items-center justify-between text-xs">
+                <button type="button" onClick={onClose} className="py-2 pr-4">
                     Back
                 </button>
                 <span className="flex items-center gap-1 text-brand">
                     <span className={`${icon} [&>svg]:h-3.5 [&>svg]:w-3.5`}>
-                    <Lock /> 
+                        <Lock /> 
                     </span>
                     Secure Connection
-                    </span>
+                </span>
             </div>
         </form>
      </div>

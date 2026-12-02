@@ -1,9 +1,11 @@
 @import "tailwindcss";
 
 @theme {
-    --color-page: #ededed;
+    --color-page: #f3f3f1;
     --color-brand: #02D693;
     --color-danger: #E5252C;
     --color-dark: #1A1A1A;
     --font-sans: 'Cabin', sans-serif;
+    --shadow-soft: 0 1px 2px rgba(26, 31, 22, 0.04), 0 10px 30px -12px rgba(26, 31, 22, 0.14);
+    --shadow-input: 0 1px 2px rgba(26, 31, 22, 0.05), 0 6px 16px -6px rgba(26, 31, 22, 0.14);
 }
