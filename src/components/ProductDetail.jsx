@@ -2,17 +2,16 @@ import { Link, useLocation, useParams } from 'react-router-dom'
 import { useDispatch } from 'react-redux'
 import { products } from '../data/products'
 import { addItem } from '../features/cart/cartSlice'
+import CartSummary from './CartSummary'
 
 function ProductDetail() {
   const dispatch = useDispatch()
   const { id } = useParams()
   const location = useLocation()
 
-  
   const product =
     products.find((p) => p.id === id) ?? location.state?.product
 
-  
   if (!product) {
     return (
       <div>
@@ -23,34 +22,40 @@ function ProductDetail() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl">
-      <Link to="/" className="text-xs text-gray-500">&larr; Back</Link>
+    <div className="flex gap-4">
+      {/* Left: the product */}
+      <div className="min-w-0 flex-1">
+        <Link to="/" className="text-xs text-gray-500">&larr; Back</Link>
 
-      <div className="mt-4 flex flex-col gap-6 rounded-lg bg-white p-4 md:flex-row">
-        <img
-          src={product.image}
-          alt={product.name}
-          className="h-56 w-full object-contain md:w-56"
-        />
+        <div className="mt-4 flex flex-col gap-6 rounded-lg bg-white p-4 md:flex-row">
+          <img
+            src={product.image}
+            alt={product.name}
+            className="h-56 w-full object-contain md:w-56"
+          />
 
-        <div className="flex-1">
-          <h1 className="text-xl font-semibold">{product.name}</h1>
-          <p className="text-sm text-gray-500">{product.subtitle}</p>
-          <p className="mt-3 text-lg font-bold">${product.price}</p>
+          <div className="flex-1">
+            <h1 className="text-xl font-semibold">{product.name}</h1>
+            <p className="text-sm text-gray-500">{product.subtitle}</p>
+            <p className="mt-3 text-lg font-bold">${product.price}</p>
 
-          <button
-            onClick={() => dispatch(addItem(product))}
-            className="mt-4 rounded bg-dark px-4 py-2 text-xs text-white"
-          >
-            Add to Bag
-          </button>
+            <button
+              onClick={() => dispatch(addItem(product))}
+              className="mt-4 rounded bg-dark px-4 py-2 text-xs text-white"
+            >
+              Add to Bag
+            </button>
+          </div>
         </div>
+
+        <h2 className="mt-6 text-sm font-semibold">Description</h2>
+        <p className="mt-2 whitespace-pre-line text-xs text-gray-600">
+          {product.description}
+        </p>
       </div>
 
-      <h2 className="mt-6 text-sm font-semibold">Description</h2>
-      <p className="mt-2 whitespace-pre-line text-xs text-gray-600">
-        {product.description}
-      </p>
+      {/* bag */}
+      <CartSummary />
     </div>
   )
 }

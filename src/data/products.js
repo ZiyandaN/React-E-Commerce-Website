@@ -50,7 +50,7 @@ Audio Drivers. 30 mm dynamic dome-type drivers with ferrite magnets and a freque
     price: 619.99,
     category: 'Phones',
     description: `The iPhone 11 in (PRODUCT)RED features a bold red finish and supports Apple's (RED) partnership with the Global Fund to fight HIV/AIDS. Because Apple discontinued the iPhone 11, it is now mainly found pre-owned or refurbished in South Africa`,
-    image: '/assets/Iphone 11 red.png',
+    image: 'public/assets/iphone 11 red.png',
   },
   {
     id: 'p6',
