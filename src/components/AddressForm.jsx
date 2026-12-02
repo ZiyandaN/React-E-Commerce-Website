@@ -28,7 +28,7 @@ function AddressForm({ onSave, onClose }) {
     return (
         <form
             onSubmit={handleSubmit}
-            className="w-[420px] max-w-full rounded-2xl bg-white px-5 py-6 shadow-soft sm:px-6"
+            className="surface w-[420px] max-w-full px-7 py-6"
         >
             <p className={label}>Shipping Name</p>
             <input

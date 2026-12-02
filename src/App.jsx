@@ -10,12 +10,15 @@ import AddAddress from './pages/AddAddress'
 import AddPayment from './pages/AddPayment'
 import Checkout from './pages/Checkout'
 import OrderSuccess from './pages/OrderSuccess'
+import FlightLayer from './components/FlightLayer'
 
 function App() {
   const [search, setSearch] = useState('')
 
   return (
     <div className="min-h-dvh bg-page text-dark antialiased md:flex">
+      <div className="flex min-h-screen bg-page">
+  <FlightLayer />
       <Sidebar />
 
       <main className="min-w-0 flex-1 px-4 pb-28 pt-5 sm:px-6 md:px-8 md:pb-8 md:pt-6">
@@ -45,6 +48,7 @@ function App() {
           <Route path="/order-success" element={<OrderSuccess />} />
         </Routes>
       </main>
+    </div>
     </div>
   )
 }

@@ -15,7 +15,7 @@ function Cart() {
   return (
     <div className="flex gap-6">
       <div className="flex-1">
-        <h1 className="mb-6 text-3xl font-medium">Check your Bag Items</h1>
+        <h1 className="mb-6 text-3xl font-medium reveal">Check your Bag Items</h1>
 
         {items.length === 0 && (
           <p className="text-sm text-gray-500">
@@ -24,8 +24,8 @@ function Cart() {
         )}
 
         <div className="flex flex-col gap-4">
-          {items.map((item) => (
-            <div
+        {items.map((item, index) => (
+            <div row-in style={{ '--i': index }}
               key={item.id}
               className="flex items-center gap-8 rounded-2xl bg-white p-5"
             >
@@ -59,7 +59,7 @@ function Cart() {
                     </button>
                   )}
 
-                  <span className="text-xs">{item.quantity}</span>
+                  <span key={item.quantity} className="tick">{item.quantity}</span>
 
                   <button
                     onClick={() => dispatch(increaseQty(item.id))}
